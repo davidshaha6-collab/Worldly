@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #030407;
+  --bg-surface: #090b12;
+  --bg-elevated: #101320;
+  --text-primary: #f8fafc;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-tertiary: #06b6d4;
+  --card-radius: 16px;
+  --ambient-glow-opacity: 1;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 12% -5%,
+        color-mix(in srgb, var(--accent-primary) calc(18% * var(--ambient-glow-opacity)), transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 70% 45% at 88% 5%,
+        color-mix(in srgb, var(--accent-secondary) calc(16% * var(--ambient-glow-opacity)), transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 50% 105%,
+        color-mix(in srgb, var(--accent-tertiary) calc(10% * var(--ambient-glow-opacity)), transparent),
+        transparent 60%
+      );
+    background-attachment: fixed;
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--card-radius);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.75);
+}
+
+html[data-surface-style='glass'] .surface-card {
+  background: color-mix(in srgb, var(--bg-surface) 76%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-surface-style='gradient'] .surface-card {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--accent-primary) 10%, var(--bg-surface)) 0%,
+    var(--bg-surface) 55%,
+    color-mix(in srgb, var(--accent-secondary) 8%, var(--bg-surface)) 100%
+  );
+}
+
+.brand-gradient-bg {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.brand-gradient-bg:hover {
+  filter: brightness(1.08);
+}
+
+.brand-gradient-soft {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-primary) 28%, transparent),
+    color-mix(in srgb, var(--accent-secondary) 24%, transparent)
+  );
+  border-color: color-mix(in srgb, var(--accent-primary) 42%, transparent);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(90deg, var(--text-primary), var(--accent-tertiary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-accent-text {
+  color: var(--accent-primary);
+}
+
+.glass-bar {
+  background: color-mix(in srgb, var(--bg-canvas) 84%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

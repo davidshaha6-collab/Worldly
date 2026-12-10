@@ -1,0 +1,53 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidMediaImage() {
+      return request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+    }
+
+    function isValidMediaVideo() {
+      return request.resource.size <= 50 * 1024 * 1024
+        && request.resource.contentType.matches('video/(mp4|webm|quicktime)');
+    }
+
+    function isValidAudio() {
+      return request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('audio/(webm|ogg|mp4|mpeg|wav)');
+    }
+
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidMediaImage();
+    }
+
+    match /posts/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId && (isValidMediaImage() || isValidMediaVideo());
+    }
+
+    match /videos/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidMediaVideo();
+    }
+
+    match /stories/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId && (isValidMediaImage() || isValidMediaVideo());
+    }
+
+    match /messages/{conversationId}/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId && (isValidMediaImage() || isValidMediaVideo() || isValidAudio());
+    }
+
+    match /ads/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'davidshaha6@gmail.com';
+    }
+  }
+}

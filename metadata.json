@@ -1,0 +1,6 @@
+{
+  "name": "WORLDLY",
+  "description": "WORLDLY — One World. One Platform. Global social media application with Home Feed, Short Videos, 24-hour Stories, Private Messaging, Discover, Creator Studio, Monetization, and Admin Dashboard.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
